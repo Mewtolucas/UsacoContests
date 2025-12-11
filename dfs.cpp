@@ -1,41 +1,55 @@
 #include <bits/stdc++.h>
-#define DEBUG true
-#define int long long
-#define inf 0x3f3f3f3f3f3f3f3f
-#define endl '\n'
 using namespace std;
-inline int read(){
-    int x = 0, f = 1;
-    char c = getchar();
-    while(c < '0' || c > '9'){
-        if(c=='-') f = -1;
-        c = getchar();
-    }
-    while(c>='0' && c <= '9'){
-        x = (x<<1) + (x<<3) + (c^48);
-        c = getchar();
-    }
-    return f*x;
-}
 
-inline void write(int x)
-{
-    if(x<0)
-        putchar('-'),x=-x;
-    if(x>9)
-        write(x/10);
-    putchar(x%10+'0');
+int n,m;
+vector<int> nodes;
+vector<vector<int>> edges;
+vector<bool> visited;
+vector<bool> closed;
+void dfs(int s){
+    if (closed[s] == true) return;
+    if (visited[s] == true) return;
+    visited[s] = true;
+    for(int i : edges[s]){
+        dfs(i);
+    }
     return;
 }
-signed main() {
-    if(!DEBUG){
-        ios::sync_with_stdio(false); cin.tie(0); cout.tie(0);
+bool check(){
+    fill(visited.begin(),visited.end(),false);
+    int a = 1;
+    dfs(a);
+    for(int i=1;i<n+1;i++){
+        if(visited[i] == false and closed[i] == false){
+            return false;
+            
+        }
     }
-    else{
-        freopen("test.in", "r", stdin);
-        freopen("test.out", "w", stdout); 
-    }
-    int n,m;
+    return true;
+}
+int main() {
+    freopen("test.in", "r", stdin);
+    freopen("test.out", "w", stdout); 
     cin>>n>>m;
-    cout<<n<<m<<endl;
+    nodes.resize(n + 1);
+    edges.resize(n + 1);
+    visited.resize(n+1);
+    closed.resize(n+1);
+    fill(closed.begin(),closed.end(),false);
+    for(int i=0;i<m;i++){
+
+    }
+    for(int i=0;i<m;i++){
+        int x,y;
+        cin>>x>>y;
+        edges[x].push_back(y);
+        edges[y].push_back(x);
+    }
+    for(int i=0;i<n;i++){
+        int close;
+        cin>>close;
+        closed[close] = true;
+    }
+    bool answer = check();
+    cout<< (answer ? "Yes" : "No")<<endl;
 }
