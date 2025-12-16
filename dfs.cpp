@@ -51,5 +51,5 @@ int main() {
         closed[close] = true;
     }
     bool answer = check();
-    cout<< (answer ? "Yes" : "No")<<endl;
+    if(answer = true)
 }
